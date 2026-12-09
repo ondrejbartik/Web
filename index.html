@@ -209,7 +209,7 @@
     }
 
     main {
-      padding: 34px 0 100px;
+      padding: 34px 0 0;
     }
 
     .section {
@@ -419,40 +419,43 @@
       line-height: 1.2;
     }
 
-    .contact-panel {
-      padding: 34px 38px;
+    .section.contact-section {
+      background: var(--surface-soft);
+      padding-bottom: 32px;
+    }
+    .contact-channels {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 24px;
+      gap: 12px 28px;
+      margin-top: 28px;
     }
-
-    .contact-copy h2 {
-      margin-bottom: 0.7rem;
+    .contact-channels .card-button { width: fit-content; }
+    .contact-channels a:not(.card-button), .contact-legal a {
+      color: var(--accent-dark);
+      text-underline-offset: 4px;
     }
-
-    .contact-copy p {
+    .contact-section p {
+      margin-top: 20px;
       color: var(--text-soft);
-      font-size: 1.03rem;
-      line-height: 1.8;
+      line-height: 1.65;
     }
-
-    .contact-details {
-      text-align: right;
+    .contact-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: clamp(36px, 5vw, 64px);
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--text-soft);
+      font-size: .9rem;
     }
+    .contact-meta > div { display: grid; align-content: start; gap: 6px; }
+    .contact-legal { text-align: right; }
 
-    .contact-details a,
-    .contact-details span {
-      display: block;
-      text-decoration: none;
-      font-size: 1.12rem;
-      font-weight: 600;
-      line-height: 1.8;
-      color: var(--text);
-    }
-
-    .contact-details a:hover {
-      color: var(--accent);
+    @media (max-width: 780px) {
+      .contact-channels, .contact-meta { flex-direction: column; align-items: flex-start; }
+      .contact-legal { text-align: left; }
     }
 
     @media (max-width: 1180px) {
@@ -476,14 +479,6 @@
         position: static;
       }
 
-      .contact-panel {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .contact-details {
-        text-align: left;
-      }
     }
 
     @media (max-width: 780px) {
@@ -528,8 +523,7 @@
       }
 
       .recognition-panel,
-      .about-panel,
-      .contact-panel {
+      .about-panel {
         padding: 24px 20px;
       }
 
@@ -626,9 +620,8 @@
             <div class="tile-body">
               <h3>Coaching</h3>
               <p>
-                Individuální práce do hloubky. Prostor pro porozumění tomu, co se v tobě děje, a pro změnu vzorců, které tě drží ve strachu, tlaku nebo nejistotě.
+                Individuální práce do hloubky. Prostor pro porozumění tomu, co se v tobě děje, objevování našich vnitřních částí a možná pro změnu vzorců, které tě drží ve strachu, tlaku nebo nejistotě.
               </p>
-              <p>Coaching slouží k osobnímu rozvoji. Nenahrazuje psychoterapii ani zdravotní péči.</p>
               <div class="tile-actions">
                 <a class="card-button" href="coaching.html">Zjistit víc</a>
               </div>
@@ -636,11 +629,41 @@
           </article>
 
           <article class="tile-card">
-            <img src="scenar.jpg" alt="Sebeobrana">
+            <img src="siluety.png" alt="Hranice v konkrétních situacích">
             <div class="tile-body">
-              <h3>Sebeobrana</h3>
+              <h3>Hranice v konkrétních situacích</h3>
               <p>
-                Jednoduché a funkční dovednosti pro situace, kdy je potřeba jednat. Bez složitostí. S důrazem na bezpečí, rozhodování a práci pod tlakem.
+                V bezpečně nastaveném prostoru modelujeme konkrétní situace, učíme se je zvládat a řešit. Podobné konstelacím.
+              </p>
+            </div>
+          </article>
+
+          <article class="tile-card">
+            <img src="mozek.png" alt="Mentoring">
+            <div class="tile-body">
+              <h3>Mentoring</h3>
+              <p>
+                Předávám srozumitelný koncept, který pomáhá chápat, co se děje v nás, našich vztazích a proč. Obsahuje prakticky využitelný pohled na nervový systém, vztahovou dynamiku a cesty ke změně našeho prožívání.
+              </p>
+            </div>
+          </article>
+
+          <article class="tile-card" id="deti">
+            <img src="deti1.jpeg" alt="Dětské workshopy">
+            <div class="tile-body">
+              <h3>Dětské workshopy</h3>
+              <p>
+                Workshopy vedou děti ke zdravému vztahu k násilí a hranicím. Formou her děti učím prevenci násilí, sebeobraně, komunikaci a práci s emocemi.
+              </p>
+            </div>
+          </article>
+
+          <article class="tile-card">
+            <img src="scenar.jpg" alt="Fyzická sebeobrana">
+            <div class="tile-body">
+              <h3>Fyzická sebeobrana</h3>
+              <p>
+                „Násilí není řešením, ale když je, tak je to JEDINÉ řešení.“ Pro situace, kdy dojde k nejhoršímu a je třeba uchránit sebe i naše blízké.
               </p>
             </div>
           </article>
@@ -656,41 +679,11 @@
           </article>
 
           <article class="tile-card">
-            <img src="Burn.jpg" alt="Modelové konfliktní situace">
+            <img src="Burn.jpg" alt="BURN">
             <div class="tile-body">
-              <h3>Modelové konfliktní situace</h3>
+              <h3>BURN</h3>
               <p>
-                Bezpečně vedené situace blízké realitě. Můžeš si v nich vyzkoušet, jak reaguješ, a postupně měnit to, co ti v běžném životě nefunguje.
-              </p>
-            </div>
-          </article>
-
-          <article class="tile-card">
-            <img src="srdcemozek.jpg" alt="Teorie">
-            <div class="tile-body">
-              <h3>Teorie</h3>
-              <p>
-                Srozumitelné vysvětlení toho, co se děje v těle, psychice a vztazích. Aby sis věci uměl spojit a rozuměl tomu, proč reaguješ právě takhle.
-              </p>
-            </div>
-          </article>
-
-          <article class="tile-card">
-            <img src="Burn.jpg" alt="Hudba">
-            <div class="tile-body">
-              <h3>Hudba</h3>
-              <p>
-                Hudba jako cesta k prožitku, uvolnění a kontaktu se sebou. Pomáhá obejít hlavu tam, kde samotné vysvětlování nestačí.
-              </p>
-            </div>
-          </article>
-
-          <article class="tile-card">
-            <img src="scenar.jpg" alt="Komunikace">
-            <div class="tile-body">
-              <h3>Komunikace</h3>
-              <p>
-                Jak mluvit jasně, držet hranice a nenechat se ztratit v tlaku. Nejen co říct, ale i jak to říct tak, aby to bylo opravdu tvoje.
+                Proces vycházející z metody E-motion, který využívá hudby, vůní a kontaktu. Ve svém vlastním prostoru pomáhá napojit se na naše nitro a pustit, projevit, co potřebuje ven.
               </p>
             </div>
           </article>
@@ -714,35 +707,6 @@
               <h3>BURN</h3>
               <p>
                 Somatický proces pro uvolnění, prožití a integraci emocí. Bezpečně držený prostor, který navazuje na práci, kterou už znáš, a dává tělu prostor dokončit to, co už je připravené.
-              </p>
-              <div class="course-actions">
-                <a class="card-button" href="#">Zjistit víc</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="course-card" id="bezpecnost">
-            <img src="scenar.jpg" alt="Osobní bezpečnost a sebeobrana">
-            <div class="course-body">
-              <h3>Osobní bezpečnost a sebeobrana</h3>
-              <p>
-                Praktický trénink, ve kterém zjistíš, jak reaguješ pod tlakem a co to dělá s tvým bezpečím.
-              </p>
-              <p>
-                Naučíš se pracovat s konfliktem, nastavovat hranice a zvládat stres v reálných situacích.
-              </p>
-              <div class="course-actions">
-                <a class="card-button" href="#">Zjistit víc</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="course-card" id="deti">
-            <img src="deti1.jpeg" alt="Dětské kurzy">
-            <div class="course-body">
-              <h3>Dětské kurzy</h3>
-              <p>
-                Kurz vede děti k sebeobraně zábavnou a nenásilnou formou her. Vedle pohybu a praktických dovedností se v něm pracuje také s prevencí, rozpoznáním nebezpečí a řešením situací, jako je například šikana.
               </p>
               <div class="course-actions">
                 <a class="card-button" href="#">Zjistit víc</a>
@@ -786,21 +750,25 @@
       </div>
     </section>
 
-    <section class="section" id="kontakt">
+    <section class="section contact-section" id="kontakt">
       <div class="container">
-        <div class="panel contact-panel">
-          <div class="contact-copy">
-            <h2>Kontakt</h2>
-          </div>
-
-          <div class="contact-details">
-            <a href="mailto:Bartik.ondra@seznam.cz">Bartik.ondra@seznam.cz</a>
-            <a href="tel:+420728094294">+420 728 094 294</a>
-            <span>IČO: 06409571</span>
-            <span>Sídlo: 5. května 1142/12, 140 00 Praha 4 – Nusle</span>
-            <a href="obchodni-podminky.html">Obchodní podmínky</a>
-          </div>
+        <h2>Kontakt</h2>
+        <div class="contact-channels">
+          <a class="card-button" href="https://wa.me/420728094294?s=p">Napsat na WhatsApp</a>
+          <a href="tel:+420728094294">+420 728 094 294</a>
+          <a href="mailto:Bartik.ondra@seznam.cz">Bartik.ondra@seznam.cz</a>
         </div>
+        <p>Pohybuji se mezi Bystřicí nad Pernštejnem, Prahou a Plzní.</p>
+        <footer class="contact-meta">
+          <div>
+            <span>Sídlo: 5. května 1142/12, 140 00 Praha 4 – Nusle</span>
+            <span>IČO: 06409571</span>
+          </div>
+          <div class="contact-legal">
+            <a href="obchodni-podminky.html">Obchodní podmínky</a>
+            <a href="ochrana-osobnich-udaju.html">Zásady ochrany osobních údajů</a>
+          </div>
+        </footer>
       </div>
     </section>
   </main>
