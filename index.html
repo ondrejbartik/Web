@@ -456,7 +456,8 @@
       .contact-legal { text-align: left; }
     }
 
-    .section-lead + .inline-cta-button { margin-top: 1.25rem; }
+    .section-lead + .inline-cta-button,
+    .section-header > h2 + .inline-cta-button { margin-top: 1.25rem; }
 
     @media (max-width: 1180px) {
       .tiles-grid {
@@ -566,11 +567,14 @@
     .courses-grid {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
     .courses-grid .course-card {min-height:0;scroll-margin-top:6rem}
     .courses-grid .course-body {height:auto}
-    #burn .course-actions {display:flex;gap:.75rem;flex-wrap:wrap}
-    #burn .burn-more {background:white;color:#234f41;border:1px solid #2f6b57}
-    #burn .burn-more:hover {background:#eef2ec}
+    #burn .course-actions,
+    #rande .course-actions {display:flex;gap:.75rem;flex-wrap:wrap}
+    #burn .burn-more,
+    #rande .burn-more {background:white;color:#234f41;border:1px solid #2f6b57}
+    #burn .burn-more:hover,
+    #rande .burn-more:hover {background:#eef2ec}
     @media(max-width:780px){.courses-grid {grid-template-columns:1fr}}
-    @media(max-width:560px){#burn .card-button {width:100%;text-align:center}}
+    @media(max-width:560px){#burn .card-button,#rande .card-button {width:100%;text-align:center}}
     @media (min-width: 1001px) {
       .workshop-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
       .workshop-grid > article { grid-column: span 2; }
@@ -712,6 +716,7 @@
       <div class="container">
         <div class="section-header">
           <h2>Workshopy, které nabízím</h2>
+          <a class="inline-cta-button" href="#aktualni">Aktuální akce zde</a>
         </div>
 
         <div class="tiles-grid workshop-grid">
