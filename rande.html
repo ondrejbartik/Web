@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rande v doteku a naslouchání | Ondřej Bártík</title>
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0;background:#f6f7f4;color:#17201b;font:1rem/1.65 "Inter","Poppins",system-ui,sans-serif}
+    nav,main {width:min(1060px,92%);margin:auto}
+    nav {display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.6rem 0}
+    a {color:#234f41;text-underline-offset:4px}
+    nav a:first-child {font-weight:700;text-decoration:none;font-size:1.12rem}
+    main {padding-bottom:3rem}
+    article,section {border:1px solid #dbe2db;border-radius:24px;overflow:hidden;background:white;box-shadow:0 10px 30px rgba(23,32,27,.04)}
+    article {display:grid;grid-template-columns:1.22fr 1fr}
+    header,section {padding:clamp(22px,4vw,48px)}
+    h1,h2 {line-height:1.1;letter-spacing:-.04em;margin:0 0 1.2rem}
+    h1 {font-size:clamp(3.2rem,7vw,5.6rem)}
+    h1 span {display:block;margin-top:.45rem;color:#2f6b57;font-size:clamp(1.25rem,2.4vw,1.8rem);font-weight:600;letter-spacing:0}
+    h2 {font-size:clamp(1.65rem,3vw,2.1rem)}
+    p,li {color:#49564e}
+    p {line-height:1.8}
+    header p:first-of-type {font-size:1.15rem;color:#17201b}
+    p:last-child {margin-bottom:0}
+    aside {background:#eef2ec;display:flex;flex-direction:column}
+    aside img {width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+    .details {margin:auto 0;padding:clamp(22px,3vw,34px)}
+    .event-info {margin:0;display:grid;gap:.45rem}
+    .event-info div {display:flex;gap:.6rem;flex-wrap:wrap}
+    .event-info dt {font-weight:600;min-width:4rem}
+    .event-info dd {margin:0}
+    .intro-details {margin-top:1.7rem;padding-top:1.4rem;border-top:1px solid #dbe2db}
+    .intro-details h2 {margin:1.25rem 0 .55rem;font-size:1.22rem;letter-spacing:-.02em}
+    .intro-details h2:first-child {margin-top:0}
+    .intro-details p {margin:.45rem 0;color:#49564e;line-height:1.7}
+    .card-button {display:block;text-align:center;background:#2f6b57;color:white;text-decoration:none;border-radius:999px;font-weight:600;padding:.85rem 1rem;margin-top:1.4rem}
+    .card-button:hover {background:#234f41}
+    section {margin-top:24px}
+    ul {margin:0;padding-left:1.25rem}
+    li {padding:0 0 .65rem .25rem}
+    li::marker {color:#2f6b57}
+    .hosts {display:grid;grid-template-columns:minmax(220px,360px) 1fr;align-items:center;padding:0}
+    .hosts img {width:100%;height:100%;min-height:320px;object-fit:cover;display:block}
+    .hosts div {padding:clamp(22px,4vw,48px)}
+    @media(max-width:760px){
+      article,.hosts {grid-template-columns:1fr}
+      nav {font-size:.9rem}
+      aside img {aspect-ratio:16/10}
+      .hosts img {min-height:0;aspect-ratio:4/3}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Ondřej Bártík</a>
+    <a href="index.html#rande">← Aktuální akce</a>
+  </nav>
+
+  <main>
+    <article>
+      <header>
+        <h1>Rande <span>V doteku a naslouchání</span></h1>
+        <p>Obdarujte sebe i partnera hezkým večerem, vzájemnou péčí a sdílením od srdce.</p>
+        <p>Kdy jste si naposledy udělali čas jeden na druhého? Bez telefonu, řešení povinností a plánování toho, co vás zítra čeká?</p>
+        <p>Večerem vás provedu já. Moje partnerka Veronika Hajníková mi bude během workshopu asistovat. Budete mít prostor věnovat pozornost sobě i jeden druhému.</p>
+
+        <div class="intro-details">
+          <h2>Bezpečí a dobrovolnost</h2>
+          <p>Všechna cvičení probíhají výhradně ve vlastním páru a v oblečení. Zapojení do jednotlivých aktivit je dobrovolné.</p>
+          <p>Bude také možné sdílet své zkušenosti před skupinou. I toto sdílení je zcela dobrovolné.</p>
+
+          <h2>Co s sebou</h2>
+          <p>Pohodlné oblečení a uzavíratelnou lahev s vodou. Deky a polštáře na sezení budou připravené na místě. Vlastní jógamatka může přispět k většímu pohodlí.</p>
+        </div>
+      </header>
+
+      <aside>
+        <img src="rande.png" alt="Partnerský workshop zaměřený na dotek a naslouchání">
+        <div class="details">
+          <dl class="event-info">
+            <div><dt>Datum:</dt> <dd>Leden 2027</dd></div>
+            <div><dt>Místo:</dt> <dd>Tišnov</dd></div>
+            <div><dt>Délka:</dt> <dd>2 hodiny</dd></div>
+            <div><dt>Cena:</dt> <dd>1 000 Kč za pár</dd></div>
+          </dl>
+
+          <a class="card-button" href="https://wa.me/420728094294?s=p">Přihlásit se přes WhatsApp</a>
+        </div>
+      </aside>
+    </article>
+
+    <section>
+      <h2>Co vás čeká</h2>
+      <p>Příjemná hudba, útulné prostředí a čas na vzájemnou blízkost.</p>
+      <p>Prostřednictvím doteku, naslouchání a jednoduchých cvičení si prakticky vyzkoušíte nové způsoby komunikace. Takové, které mohou vytvářet více bezpečí, uvolnění a důvěry pro sdílení přání a potřeb, o kterých se někdy bojíme mluvit.</p>
+      <p>Možná zjistíte, co jeden z vás ve vztahu potřebuje a druhý o tom dosud nevěděl. Co pro každého z vás znamená láska, jak ji vnímáte a podle čeho poznáváte, že jste pro druhého důležití.</p>
+      <p>Možná si odnesete nový způsob, jak spolu mluvit. A možná spolu rovnou prožijete něco hlubšího.</p>
+    </section>
+
+    <section class="hosts">
+      <img src="My2.jpg" alt="Ondřej Bártík a Veronika Hajníková">
+      <div>
+        <h2>Kdo vás večerem provede</h2>
+        <p>Workshop povedu já. Moje partnerka Veronika Hajníková mi bude během večera asistovat.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
