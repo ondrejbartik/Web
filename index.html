@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ondřej Bártík - Bezpečí a hranice v reálných situacích</title>
+  <title>Ondřej Bártík | Nauč se říkat jasné NE a vědomé ANO</title>
   <style>
     :root {
       --bg: #f6f7f4;
@@ -135,21 +135,17 @@
       margin-bottom: 1.2rem;
     }
 
-    .hero-tagline {
-      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
-      line-height: 1.45;
-      font-weight: 600;
-      max-width: 680px;
-      margin-bottom: 2rem;
-      color: rgba(255, 255, 255, 0.98);
+    .hero-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: min(100%, 500px);
+      gap: 0.95rem;
+      margin: 2rem 0 0.7rem;
+      text-align: center;
     }
 
-    .hero-actions {
-      display: flex;
-      gap: 0.95rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.7rem;
-    }
+    .hero-actions .primary { grid-column: 1 / -1; }
+    .recognition-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
     .hero-button,
     .card-button,
@@ -344,7 +340,7 @@
       border-top: 1px solid rgba(219, 226, 219, 0.9);
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 1rem 1.5rem;
       flex-wrap: wrap;
     }
@@ -460,9 +456,7 @@
       .contact-legal { text-align: left; }
     }
 
-    @media (min-width: 1181px) {
-      .workshop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
+    .section-lead + .inline-cta-button { margin-top: 1.25rem; }
 
     @media (max-width: 1180px) {
       .tiles-grid {
@@ -472,6 +466,10 @@
       .courses-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
+    }
+
+    @media (max-width: 540px) {
+      .hero-actions { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 1080px) {
@@ -511,8 +509,7 @@
       }
 
       .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
+        width: 100%;
       }
 
       .hero-button,
@@ -559,6 +556,47 @@
         align-items: stretch;
       }
     }
+  
+    .burn-info {margin:0;display:grid;gap:.45rem}
+    .burn-info div {display:flex;gap:.6rem;flex-wrap:wrap}
+    .burn-info dt {font-weight:600;min-width:4rem}
+    .burn-info dd {margin:0}
+    .burn-info a {color:#234f41;text-decoration:underline;text-underline-offset:3px}
+
+    .courses-grid {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+    .courses-grid .course-card {min-height:0;scroll-margin-top:6rem}
+    .courses-grid .course-body {height:auto}
+    #burn .course-actions {display:flex;gap:.75rem;flex-wrap:wrap}
+    #burn .burn-more {background:white;color:#234f41;border:1px solid #2f6b57}
+    #burn .burn-more:hover {background:#eef2ec}
+    @media(max-width:780px){.courses-grid {grid-template-columns:1fr}}
+    @media(max-width:560px){#burn .card-button {width:100%;text-align:center}}
+    @media (min-width: 1001px) {
+      .workshop-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .workshop-grid > article { grid-column: span 2; }
+      .workshop-grid > article:nth-child(4) { grid-column: 2 / span 2; }
+    }
+    @media (min-width: 781px) and (max-width: 1000px) {
+      .workshop-grid > article:last-child { grid-column: 1 / -1; width: calc(50% - 12px); justify-self: center; }
+    }
+    #o-mne {scroll-margin-top:6rem}
+    .about-copy h3 {margin:1.75rem 0 1rem;font-size:1.5rem}
+    .about-links {display:flex;flex-wrap:wrap;gap:.8rem;text-align:center}
+    .about-links .story-link {background:white;color:#234f41;border:1px solid #2f6b57}
+    .about-links .story-link:hover {background:#eef2ec}
+    .education {margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1rem}
+    .education summary {cursor:pointer;color:#234f41;font-size:1.1rem;font-weight:600}
+    .education li {margin-top:.65rem;line-height:1.65}
+    .course-subtitle {
+      display: block;
+      margin-top: 0.3rem;
+      color: var(--accent);
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-style: normal;
+      line-height: 1.4;
+      letter-spacing: normal;
+    }
   </style>
 </head>
 <body>
@@ -566,7 +604,7 @@
     <div class="nav-inner">
       <ul>
         <li><a href="#pro-koho">Je to pro tebe?</a></li>
-        <li><a href="#co-pomuze">Čím ti můžu pomoct</a></li>
+        <li><a href="#co-pomuze">Individuální setkání</a></li>
         <li><a href="#workshopy">Workshopy</a></li>
         <li><a href="#aktualni">Aktuální kurzy a akce</a></li>
         <li><a href="#o-mne">O mně</a></li>
@@ -580,10 +618,10 @@
       <div class="hero-content">
         <p class="hero-name">Ondřej Bártík</p>
         <h1 class="hero-title">Nauč se říkat jasné NE a vědomé ANO.</h1>
-        <p class="hero-tagline">Zamrzáš, ustupuješ nebo vybuchuješ?</p>
         <div class="hero-actions">
           <a class="hero-button primary" href="#pro-koho">Zjisti, jestli je to pro tebe</a>
-          <a class="hero-button secondary" href="prvni-setkani.html">Jak probíhá první setkání?</a>
+          <a class="hero-button secondary" href="#co-pomuze">Individuální setkání</a>
+          <a class="hero-button secondary" href="#workshopy">Skupinové workshopy</a>
         </div>
       </div>
     </div>
@@ -602,11 +640,12 @@
             <li>„Už to zase udělal. A ze mě zase nevyšlo ani slovo.“</li>
             <li>„Pořád dělám, co musím, ale radost nikde.“</li>
             <li>„Mám pocit, že mi nikdo nerozumí.“</li>
+            <li>„Bojím se říct partnerovi/ce co potřebuju, nebo to říkám, ale neděje se to.“</li>
           </ul>
 
           <div class="recognition-footer">
-            <a class="inline-cta-button" href="prvni-setkani.html">Jak probíhá první setkání?</a>
-            <a class="inline-cta-button" href="#co-pomuze">Čím ti můžu pomoct</a>
+            <a class="inline-cta-button" href="#co-pomuze">Individuální setkání</a>
+            <a class="inline-cta-button" href="#workshopy">Skupinové workshopy</a>
           </div>
         </div>
       </div>
@@ -615,10 +654,11 @@
     <section class="section" id="co-pomuze">
       <div class="container">
         <div class="section-header">
-          <h2>Čím ti můžu pomoct</h2>
+          <h2>Individuální setkání</h2>
           <p class="section-lead">
             Používám různé přístupy podle potřeb klientů/skupin.
           </p>
+          <a class="inline-cta-button" href="prvni-setkani.html">Jak probíhá první setkání?</a>
         </div>
 
         <div class="tiles-grid">
@@ -671,16 +711,32 @@
     <section class="section" id="workshopy">
       <div class="container">
         <div class="section-header">
-          <h2>Workshopy, které pořádám</h2>
+          <h2>Workshopy, které nabízím</h2>
         </div>
 
         <div class="tiles-grid workshop-grid">
-          <article class="tile-card" id="deti">
-            <img src="deti1.jpeg" alt="Dětské workshopy">
+          <article class="tile-card">
+            <img src="rande.png" alt="Dvojice sedí naproti sobě a drží se za ruce" width="1536" loading="lazy">
             <div class="tile-body">
-              <h3>Dětské workshopy</h3>
+              <h3>Vztahové workshopy</h3>
+              <p>Proč se ve vztazích opakovaně dostáváme do stejných konfliktů? Jak porozumět sobě i partnerovi, vystoupit ze zažitých vztahových vzorců a vytvářet prostor pro vzájemnou péči, blízkost a opravdovost?</p>
+            </div>
+          </article>
+
+          <article class="tile-card">
+            <img src="mozek.png" alt="Pochop vlastní reakci">
+            <div class="tile-body">
+              <h3>Pochop vlastní reakci (přednáška)</h3>
+              <p>Co se v nás děje pod tlakem, v konfliktech, pod stresem a proč? Co je to trauma? Kudy vede cesta ke změně?</p>
+            </div>
+          </article>
+
+          <article class="tile-card">
+            <img src="Burn.jpg" alt="BURN">
+            <div class="tile-body">
+              <h3>BURN</h3>
               <p>
-                Workshopy vedou děti ke zdravému vztahu k násilí a hranicím. Formou her děti učím prevenci násilí, sebeobraně, komunikaci a práci s emocemi.
+                Proces vycházející z metody E-motion, který využívá hudby, vůní a kontaktu. Ve svém vlastním prostoru pomáhá napojit se na naše nitro a pustit, projevit, co potřebuje ven.
               </p>
             </div>
           </article>
@@ -695,12 +751,12 @@
             </div>
           </article>
 
-          <article class="tile-card">
-            <img src="Burn.jpg" alt="BURN">
+          <article class="tile-card" id="deti">
+            <img src="deti1.jpeg" alt="Dětské workshopy">
             <div class="tile-body">
-              <h3>BURN</h3>
+              <h3>Dětské workshopy</h3>
               <p>
-                Proces vycházející z metody E-motion, který využívá hudby, vůní a kontaktu. Ve svém vlastním prostoru pomáhá napojit se na naše nitro a pustit, projevit, co potřebuje ven.
+                Workshopy vedou děti ke zdravému vztahu k násilí a hranicím. Formou her děti učím prevenci násilí, sebeobraně, komunikaci a práci s emocemi.
               </p>
             </div>
           </article>
@@ -720,14 +776,34 @@
           <article class="course-card" id="burn">
             <img src="Burn.jpg" alt="BURN">
             <div class="course-body">
-              <span class="course-meta">Pro absolventy E-motion seminářů</span>
               <h3>BURN</h3>
               <p>
                 Somatický proces pro uvolnění, prožití a integraci emocí. Bezpečně držený prostor, který navazuje na práci, kterou už znáš, a dává tělu prostor dokončit to, co už je připravené.
               </p>
+              <dl class="burn-info">
+                <div><dt>Datum:</dt> <dd>Leden 2027</dd></div>
+                <div><dt>Místo:</dt> <dd><a href="https://maps.app.goo.gl/wLihV9EECtvVnS2D6" target="_blank" rel="noopener noreferrer">Freedom Art Nedvědice</a></dd></div>
+                <div><dt>Délka:</dt> <dd>2–2,5 h</dd></div>
+                <div><dt>Cena:</dt> <dd>400 Kč</dd></div>
+              </dl>
               <div class="course-actions">
-                <a class="card-button" href="#">Zjistit víc</a>
+                <a class="card-button" href="https://wa.me/420728094294?s=p">Přihlásit se přes WhatsApp</a>
+                <a class="card-button burn-more" href="burn.html">Více o akci</a>
               </div>
+            </div>
+          </article>
+
+          <article class="course-card" id="rande">
+            <img src="rande.png" alt="Dvojice sedí naproti sobě a drží se za ruce" width="1536" loading="lazy">
+            <div class="course-body">
+              <h3>Rande <span class="course-subtitle">V doteku a naslouchání</span></h3>
+              <p>Obdarujte sebe i partnera hezkým večerem, vzájemnou péčí a sdílením od srdce.</p>
+              <dl class="burn-info">
+                <div><dt>Datum:</dt> <dd>Leden 2027</dd></div>
+                <div><dt>Místo:</dt> <dd>Tišnov</dd></div>
+                <div><dt>Délka:</dt> <dd>2 h</dd></div>
+                <div><dt>Cena:</dt> <dd>1 000 Kč/pár</dd></div>
+              </dl>
             </div>
           </article>
         </div>
@@ -747,19 +823,24 @@
             </div>
 
             <div class="about-copy">
-              <h3>Dětství a rodina</h3>
-              <p class="lead">„Musíš být hodný kluk, aby z tebe měli rodiče radost.“ Vyrůstal jsem v prostředí, kde bylo celkem jasno v tom, jak se má správně žít. Snažil jsem se naplňovat očekávání rodičů. Když jsem chtěl něco jiného, začal jsem sám pochybovat, jestli je v pořádku to vůbec chtít. Až jako teenager jsem zjistil, že je v pohodě dát si na rohlík šunku a sýr zároveň...</p>
-              <p>V pubertě se moje „já chci“ a „já nechci“ ozývaly čím dál hlasitěji. Když jsem si po základce vybíral školu, věděl jsem, co chci. Chtěl jsem na konzervatoř hrát na bubny. Doma přišlo emoční vydírání a já už sám v sobě pochyboval, jestli si můžu stát za svým. Ten tlak jsem tehdy neustál a šel jsem na průmyslovku.</p>
-              <p>Z dětství jsem si odnesl přesvědčení, že na mých hranicích nezáleží. A někde hluboko i pocit, že nejsem důležitý a že udělám nejlíp, když to, co opravdu cítím, schovám.</p>
-              <h3>Sebeobrana a hledání vlastních hranic</h3>
-              <p>Když mi bylo osmnáct, napadli mého spolužáka a jeho partnerku. Bál jsem se a chtěl jsem se umět bránit. A taky jsem chtěl bejt hustej. Záleželo mi na tom, aby ostatní viděli, že něco umím. Doufal jsem, že si pak budu sám sebe víc vážit.</p>
-              <p>Po maturitě jsem šel na konzervatoř. Hudba je dodnes jednou z hlavních částí mého života. Sebeobrana se mezitím stala mojí prací. Deset let jsem učil lidi, jak reagovat pod tlakem. Doma jsem přitom sám zažíval chvíle, kdy jsem věděl, jak bych chtěl reagovat, a stejně jsem ustoupil. Stačila obava, že zklamu někoho, koho mám rád. Až když jsem se zklidnil, dokázal jsem znovu vnímat, co vlastně chci já.</p>
-              <p>Začal jsem potkávat lidi, kteří žili a rozhodovali se jinak, než jsem znal z domova. Díky nim jsem si začal všímat, kolik rodinných představ jsem si přenesl do vlastních vztahů i do toho, podle čeho jsem si vybíral práci. V terapii a později ve výcviku E-motion jsem se učil poznat ten okamžik, kdy už se v duchu zabývám tím, co ode mě druhý čeká, a přitom jsem se ještě ani nezeptal sám sebe, jak mi v tom je.</p>
-              <h3>Co se změnilo a jak dnes pracuji</h3>
-              <p>Dnes dokážu říct i doma, co cítím a co potřebuju. Když je někdo zklamaný z mého rozhodnutí, umím ho vyslechnout a přitom si za svým rozhodnutím stát. Už se tolik nebojím, že mě kvůli tomu přestane mít rád. A změnu poznávám i podle svého „ano“. Když pro někoho něco udělám, protože sám chci, mám z toho radost. Častěji taky dokážu dát najevo, že mám někoho rád, a užít si, co spolu máme.</p>
-              <p>Při individuálních setkáních můžeš začít třeba u chvíle, kdy ti až cestou domů došlo, že něco bylo za tvou hranicí. Nebo u hádky, která tě pořád mrzí. Zajímá mě, jaké to bylo pro tebe. Možná se tě zeptám: „Co se v tobě děje teď, když o tom mluvíš?“ Odtud můžeme společně přijít na to, co ti v té situaci vadilo, na čem ti záleželo a co bys příště chtěl říct nebo udělat.</p>
-              <h3>Vzdělání</h3>
-              <ul style="padding-inline-start: 1.4em">
+              <p class="lead">Deset let jsem se živil sebeobranou. Postupně mi začalo jít o víc. O zdravé nastavování hranic, zvládání konfliktů a pocit bezpečí ve vztazích. A zjistil jsem, že na to fyzická sebeobrana ani zdaleka nestačí.</p>
+              <p>Když se totiž pod tlakem snažíme použít to, co jsme se naučili na tréninku, často nás předběhne to, co jsme se naučili v dětství. To je často dosti nepraktické.</p>
+              <p>Vyrůstal jsem v prostředí jasně daných pravidel a nevyřčených očekávání. Ze strachu, že někoho zklamu, jsem třeba místo na konzervatoř šel na průmyslovku.</p>
+              <p>K sebeobraně mě přivedl strach a nízká sebehodnota. Chtěl jsem umět ochránit ty, které miluju. A taky jsem chtěl bejt hustej.</p>
+              <p>Díky terapii jsem začal rozumět svým vzorcům chování. Jenže místo toho, abych se snažil být takový, jakého mě chtěli mít ostatní, jsem se teď snažil být takový, jaký jsem si myslel, že bych měl být já.</p>
+              <p>Ve výcviku E-motion jsem se učil znovu vnímat vlastní pocity a po letech potlačování je taky projevit. Dnes dokážu i doma říct, co chci a co ne, bez potřeby se obhajovat nebo útočit. Občas to ještě dá nějakou práci.</p>
+              <h3>Jak dnes pracuju</h3>
+              <p>U svých studentů jsem si začal víc všímat toho, co jim pod tlakem brání použít to, co už dávno umí. U někoho to byla zkušenost s násilím, u jiného vztah k vlastní agresi.</p>
+              <p>Když při konfliktu zmlkneš nebo vybuchneš, zajímá mě, co se v tu chvíli v tobě děje. Možná tě právě tahle reakce kdysi chránila. Společně můžeme hledat způsob, jak se zklidnit a říct, co potřebuješ.</p>
+              <p>Záleží mi na tom, aby ses se mnou cítil v bezpečí. I když mi třeba řekneš, že ti to, co navrhuju, vůbec nesedí. Nemusíme spolu ani souhlasit.</p>
+              <p>Největší radost mám, když člověk najednou ví, co udělá. Když jeho NE znamená NE a jeho ANO znamená, že opravdu chce.</p>
+              <div class="about-links">
+                <a class="inline-cta-button" href="prvni-setkani.html">Jak probíhá první setkání?</a>
+                <a class="inline-cta-button story-link" href="muj-pribeh.html">Podrobnější příběh</a>
+              </div>
+              <details class="education">
+                <summary>Vzdělání</summary>
+                <ul style="padding-inline-start: 1.4em">
                 <li>E-motion coaching 2 letý výcvik vedený německou terapeutkou Dorothe Trassl</li>
                 <li>2023 - Souhrnný výcvik v telefonické krizové intervenci pořádaný Linkou bezpečí</li>
                 <li>2017 - Instruktorský kurz sebeobranného systému Krav Maga pro dospělé - Certifikováno MŠMT</li>
@@ -767,6 +848,7 @@
                 <li>PTVD tantricko šamanský roční výcvik</li>
                 <li>Týdenní dieta s jihoamerickým šamanem</li>
               </ul>
+              </details>
             </div>
           </div>
         </div>
