@@ -48,11 +48,19 @@
     .host-actions {display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
     .host-actions a {display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1.15rem;border:1px solid #2f6b57;border-radius:999px;background:#eef2ec;color:#234f41;font-weight:600;text-decoration:none;transition:background .2s ease,color .2s ease}
     .host-actions a:hover {background:#2f6b57;color:white}
+    #terminy {scroll-margin-top:24px}
+    .date-list {display:grid;gap:.75rem}
+    .date-option {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem;padding:1rem 1.15rem;border:1px solid #dbe2db;border-radius:16px;background:#f8faf7;color:#17201b;text-decoration:none;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+    .date-option:hover {border-color:#2f6b57;background:#eef2ec;transform:translateY(-1px)}
+    .date-option strong {display:block;font-size:1.08rem}
+    .date-option span {display:block;margin-top:.15rem;color:#49564e}
+    .date-option b {color:#2f6b57;white-space:nowrap}
     @media(max-width:760px){
       article,.hosts,.practical-grid {grid-template-columns:1fr}
       nav {font-size:.9rem}
       aside img {aspect-ratio:16/10}
       .hosts img {min-height:0;aspect-ratio:4/3}
+      .date-option {grid-template-columns:1fr}
     }
   </style>
 </head>
@@ -82,13 +90,13 @@
         <img src="rande.png" alt="Partnerský workshop zaměřený na dotek a naslouchání">
         <div class="details">
           <dl class="event-info">
-            <div><dt>Datum:</dt> <dd>Leden 2027</dd></div>
-            <div><dt>Místo:</dt> <dd>Tišnov</dd></div>
+            <div><dt>Termíny:</dt> <dd>leden–duben 2027</dd></div>
+            <div><dt>Místo:</dt> <dd><a href="https://maps.app.goo.gl/a3363SAJizKoEYdE6" target="_blank" rel="noopener noreferrer">Tišnov – Pes Hlavou Dolů</a></dd></div>
             <div><dt>Délka:</dt> <dd>2 hodiny</dd></div>
             <div><dt>Cena:</dt> <dd>1 000 Kč za pár</dd></div>
           </dl>
 
-          <a class="card-button" href="https://wa.me/420728094294?s=p">Přihlásit se přes WhatsApp</a>
+          <a class="card-button" href="#terminy">Vybrat termín</a>
         </div>
       </aside>
     </article>
@@ -116,6 +124,28 @@
           <a href="index.html#o-mne">O mně</a>
           <a href="E-motion.html">E-motion</a>
         </div>
+      </div>
+    </section>
+
+    <section id="terminy">
+      <h2>Vyberte si termín</h2>
+      <div class="date-list">
+        <a class="date-option" href="https://wa.me/420728094294?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20z%C3%A1jem%20o%20workshop%20Rande%20v%20term%C3%ADnu%2022.%201.%202027.">
+          <div><strong>Pátek 22. 1. 2027</strong><span>19:00–21:00</span></div>
+          <b>Přihlásit se přes WhatsApp</b>
+        </a>
+        <a class="date-option" href="https://wa.me/420728094294?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20z%C3%A1jem%20o%20workshop%20Rande%20v%20term%C3%ADnu%2019.%202.%202027.">
+          <div><strong>Pátek 19. 2. 2027</strong><span>19:00–21:00</span></div>
+          <b>Přihlásit se přes WhatsApp</b>
+        </a>
+        <a class="date-option" href="https://wa.me/420728094294?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20z%C3%A1jem%20o%20workshop%20Rande%20v%20term%C3%ADnu%2013.%203.%202027.">
+          <div><strong>Sobota 13. 3. 2027</strong><span>18:00–20:00</span></div>
+          <b>Přihlásit se přes WhatsApp</b>
+        </a>
+        <a class="date-option" href="https://wa.me/420728094294?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20z%C3%A1jem%20o%20workshop%20Rande%20v%20term%C3%ADnu%209.%204.%202027.">
+          <div><strong>Pátek 9. 4. 2027</strong><span>19:00–21:00</span></div>
+          <b>Přihlásit se přes WhatsApp</b>
+        </a>
       </div>
     </section>
   </main>
